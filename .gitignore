@@ -1,0 +1,24 @@
+# Секреты
+.env
+superset_config.py
+
+# Логи
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar.gz
