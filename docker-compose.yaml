@@ -1,0 +1,131 @@
+version: "3.8"
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.11.0
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__FERNET_KEY: ""
+    AIRFLOW__WEBSERVER__SECRET_KEY: "key"
+    AIRFLOW_CONN_CLICKHOUSE_MART: '{"conn_type":"clickhouse","host":"clickhouse","port":8123,"login":"admin","password":"admin","schema":"mart"}'
+    _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow==2.11.0 apache-airflow-providers-clickhousedb clickhouse-connect"
+  volumes:
+    - ./dags:/opt/airflow/dags
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      CLICKHOUSE_USER: admin
+      CLICKHOUSE_PASSWORD: "admin"
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 10s
+      retries: 10
+
+  nifi:
+    image: apache/nifi:2.0.0
+    ports:
+      - "8443:8443"
+    environment:
+      NIFI_WEB_HTTPS_PORT: 8443
+      NIFI_WEB_HTTPS_HOST: 0.0.0.0
+      NIFI_WEB_PROXY_HOST: localhost:8443
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: adminadminadmin
+      NIFI_SENSITIVE_PROPS_KEY: adminadminadmin
+      NIFI_JVM_HEAP_INIT: 1g
+      NIFI_JVM_HEAP_MAX: 2g
+    volumes:
+      - nifi_conf:/opt/nifi/nifi-current/conf
+      - nifi_state:/opt/nifi/nifi-current/state
+      - nifi_db:/opt/nifi/nifi-current/database_repository
+      - nifi_flowfile:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+      - nifi_provenance:/opt/nifi/nifi-current/provenance_repository
+      - ./nifi/drivers:/opt/nifi/nifi-current/lib/clickhouse:ro
+      - ./nifi/templates:/opt/nifi/nifi-current/templates:ro
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    <<: *airflow-common
+    command: >
+      bash -c "
+      airflow db migrate &&
+      (airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true)
+      "
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow-common
+    ports:
+      - "8080:8080"
+    command: airflow webserver
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: airflow scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  superset:
+    image: apache/superset:4.0.0
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: "keykeykeykeykeykeykeykeykeykeykeykeykeykeykeykeykeykey"
+      MAPBOX_API_KEY: "${MAPBOX_API_KEY}"
+      SUPERSET_FEATURE_ENABLE_JAVASCRIPT_CONTROLS: "true"
+      SUPERSET_TALISMAN_CONFIG: '{"content_security_policy": {"script-src": ["self", "unsafe-inline", "unsafe-eval"]}}'
+    volumes:
+      - ./superset/requirements-local.txt:/app/docker/requirements-local.txt:ro
+      - superset_data:/app/superset_home
+    command: >
+      bash -c "
+      pip install -r /app/docker/requirements-local.txt &&
+      superset db upgrade &&
+      (superset fab create-admin --username admin --password admin --firstname Admin --lastname User --email admin@example.com || true) &&
+      superset init &&
+      superset run -p 8088 --with-threads --host=0.0.0.0
+      "
+    depends_on:
+      - clickhouse
+
+volumes:
+  clickhouse_data:
+  nifi_conf:
+  nifi_state:
+  nifi_db:
+  nifi_flowfile:
+  nifi_content:
+  nifi_provenance:
+  pg_data:
+  superset_data:
