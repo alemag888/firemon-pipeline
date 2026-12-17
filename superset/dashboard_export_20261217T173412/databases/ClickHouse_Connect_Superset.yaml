@@ -1,0 +1,13 @@
+database_name: ClickHouse Connect (Superset)
+sqlalchemy_uri: clickhousedb+connect://admin:XXXXXXXXXX@clickhouse:8123/mart
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  allows_virtual_table_explore: true
+uuid: 3ee0b57f-2bf5-4173-8236-c5f75b86f1a9
+version: 1.0.0

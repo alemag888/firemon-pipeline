@@ -1,0 +1,47 @@
+slice_name: Fire Daily
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 2__table
+  viz_type: table
+  query_mode: raw
+  groupby: []
+  time_grain_sqla: P1D
+  temporal_columns_lookup:
+    stat_date: true
+    updated_at: true
+  all_columns:
+  - stat_date
+  - total_events
+  - total_detections
+  - avg_frp
+  - max_frp
+  - high_confidence
+  - active_satellites
+  percent_metrics: []
+  adhoc_filters:
+  - clause: WHERE
+    subject: stat_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  order_by_cols: []
+  row_limit: 1000
+  server_page_length: 10
+  order_desc: true
+  table_timestamp_format: smart_date
+  show_cell_bars: false
+  color_pn: false
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: '{"datasource":{"id":2,"type":"table"},"force":false,"queries":[{"filters":[{"col":"stat_date","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"time_grain_sqla":"P1D","having":"","where":""},"applied_time_extras":{},"columns":["stat_date","total_events","total_detections","avg_frp","max_frp","high_confidence","active_satellites"],"orderby":[],"annotation_layers":[],"row_limit":1000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{},"post_processing":[]}],"form_data":{"datasource":"2__table","viz_type":"table","query_mode":"raw","groupby":[],"time_grain_sqla":"P1D","temporal_columns_lookup":{"stat_date":true,"updated_at":true},"all_columns":["stat_date","total_events","total_detections","avg_frp","max_frp","high_confidence","active_satellites"],"percent_metrics":[],"adhoc_filters":[{"clause":"WHERE","subject":"stat_date","operator":"TEMPORAL_RANGE","comparator":"No
+  filter","expressionType":"SIMPLE"}],"order_by_cols":[],"row_limit":1000,"server_page_length":10,"order_desc":true,"table_timestamp_format":"smart_date","show_cell_bars":false,"color_pn":false,"conditional_formatting":[],"extra_form_data":{},"dashboards":[1],"force":false,"result_format":"json","result_type":"full","include_time":false},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: e2b2d794-7131-4cfe-b698-f6a99748a33e
+version: 1.0.0
+dataset_uuid: c758e42e-e067-49b8-9930-c6d0e0e44bd4

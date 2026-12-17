@@ -1,0 +1,82 @@
+slice_name: Fire Map
+description: null
+certified_by: null
+certification_details: null
+viz_type: deck_scatter
+params:
+  datasource: 1__table
+  viz_type: deck_scatter
+  slice_id: 1
+  spatial:
+    type: latlong
+    latCol: centroid_lat
+    lonCol: centroid_lon
+  row_limit: 10000
+  filter_nulls: true
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: event_date
+  mapbox_style: mapbox://styles/mapbox/light-v9
+  autozoom: true
+  viewport:
+    bearing: 0
+    latitude: 31.222656842808707
+    longitude: 6.85236157047845
+    pitch: 0
+    zoom: 1
+  point_radius_fixed:
+    type: metric
+    value:
+      aggregate: SUM
+      column:
+        advanced_data_type: null
+        certification_details: null
+        certified_by: null
+        column_name: max_frp
+        description: null
+        expression: null
+        filterable: true
+        groupby: true
+        id: 5
+        is_certified: false
+        is_dttm: false
+        python_date_format: null
+        type: FLOAT32
+        type_generic: 0
+        verbose_name: null
+        warning_markdown: null
+      datasourceWarning: false
+      expressionType: SIMPLE
+      hasCustomLabel: false
+      label: SUM(max_frp)
+      optionName: metric_9ucvx9m9l4p_9xzgkotfuh
+      sqlExpression: null
+  point_unit: radius_m
+  min_radius: 2
+  max_radius: 250
+  multiplier: 1
+  color_picker:
+    a: 1
+    b: 135
+    g: 122
+    r: 0
+  legend_position: tr
+  legend_format: SMART_NUMBER
+  dimension: max_conf
+  color_scheme: googleCategory20c
+  js_columns: []
+  time_grain_sqla: null
+  granularity: null
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: '{"datasource":{"id":1,"type":"table"},"force":false,"queries":[{"filters":[{"col":"event_date","op":"TEMPORAL_RANGE","val":"No
+  filter"}],"extras":{"time_grain_sqla":null,"having":"","where":""},"applied_time_extras":{},"columns":[],"metrics":[],"annotation_layers":[],"row_limit":10000,"series_limit":0,"order_desc":true,"url_params":{},"custom_params":{},"custom_form_data":{}}],"form_data":{"datasource":"1__table","viz_type":"deck_scatter","slice_id":1,"spatial":{"type":"latlong","latCol":"centroid_lat","lonCol":"centroid_lon"},"row_limit":10000,"filter_nulls":true,"adhoc_filters":[{"clause":"WHERE","comparator":"No
+  filter","expressionType":"SIMPLE","operator":"TEMPORAL_RANGE","subject":"event_date"}],"mapbox_style":"mapbox://styles/mapbox/light-v9","autozoom":true,"viewport":{"bearing":0,"latitude":31.222656842808707,"longitude":6.85236157047845,"pitch":0,"zoom":1},"point_radius_fixed":{"type":"metric","value":{"aggregate":"SUM","column":{"advanced_data_type":null,"certification_details":null,"certified_by":null,"column_name":"max_frp","description":null,"expression":null,"filterable":true,"groupby":true,"id":5,"is_certified":false,"is_dttm":false,"python_date_format":null,"type":"FLOAT32","type_generic":0,"verbose_name":null,"warning_markdown":null},"datasourceWarning":false,"expressionType":"SIMPLE","hasCustomLabel":false,"label":"SUM(max_frp)","optionName":"metric_9ucvx9m9l4p_9xzgkotfuh","sqlExpression":null}},"point_unit":"radius_m","min_radius":2,"max_radius":250,"multiplier":1,"color_picker":{"a":1,"b":135,"g":122,"r":0},"legend_position":"tr","legend_format":"SMART_NUMBER","dimension":"max_conf","color_scheme":"googleCategory20c","js_columns":[],"time_grain_sqla":null,"granularity":null,"extra_form_data":{},"dashboards":[1],"force":false,"result_format":"json","result_type":"full"},"result_format":"json","result_type":"full"}'
+cache_timeout: null
+uuid: 99f6859a-ebfc-4a28-be3d-ba6021f333e4
+version: 1.0.0
+dataset_uuid: 27d8d18e-b744-4612-be98-71ba213efd6c
